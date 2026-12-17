@@ -12,10 +12,10 @@
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" aria-hidden="true">W&amp;R</div><span>Lernspiele Wirtschaft &amp; Recht</span></div><div class="top-actions"><button class="btn dark-outline" id="adminBtn">Admin-Anmeldung</button><button class="btn mint" id="suggestBtn">+ Spiel vorschlagen</button></div></div></header>
-<div class="hero"><div class="hero-inner"><div><h1>Wirtschaft und Recht spielerisch lernen.</h1><p>Eine Sammlung von Lernspielen für den Wirtschaftsunterricht, mit Spielbeschreibungen und didaktischen Analysen.</p></div><div class="hero-count"><strong id="total">0</strong><span>Lernspiele</span></div></div></div>
+<div class="hero"><div class="hero-inner"><div><h1>Wirtschaft und Recht spielerisch lernen.</h1><p>Eine Sammlung von Lernspielen für den Wirtschaftsunterricht, mit Spielbeschreibungen und Auswertungsmöglichkeiten für Lehrpersonen.</p></div><div class="hero-count"><strong id="total">0</strong><span>Lernspiele</span></div></div></div>
 <main class="wrap">
 <div class="filter-panel"><div class="search-row"><input class="field" type="search" id="search" placeholder="Lernspiele suchen …" aria-label="Lernspiele suchen"><select class="field" id="sort" aria-label="Sortierung" style="width:auto"><option value="category">Nach Fachgebiet</option><option value="az">Titel A–Z</option><option value="new">Neueste zuerst</option></select></div><div class="filters" id="filters" aria-label="Fachgebiete"></div></div>
-<div class="notice" role="note">HTML-Prototyp mit Beispielinhalten. Änderungen und Vorschläge werden nur in diesem Browser gespeichert. Admin-Testpasswort: <strong>demo</strong>.</div>
+<div class="notice" role="note">HTML-Prototyp mit echten Lernspielen. Änderungen und Vorschläge werden nur in diesem Browser gespeichert. Admin-Testpasswort: <strong>demo</strong>.</div>
 <section id="adminPanel" class="admin-panel" hidden><div class="admin-header"><div><h2>Verwaltung</h2><p id="pendingCount"></p></div><div class="top-actions"><button id="addBtn" class="btn primary">+ Lernspiel hinzufügen</button><button id="logoutBtn" class="btn outline">Abmelden</button></div></div><div class="inbox" id="inbox"></div></section>
 <p class="count-summary" id="summary" aria-live="polite"></p>
 <div id="catalog"></div>
@@ -26,17 +26,175 @@
 <script>
 'use strict';
 const categories=[{name:'VWL',color:'#235fa7',tint:'#e8f1fc'},{name:'BWL',color:'#236f65',tint:'#e5f4ef'},{name:'Buchhaltung',color:'#8d611c',tint:'#fff2d8'},{name:'Recht',color:'#7250a3',tint:'#f1eafb'},{name:'Sonstiges',color:'#536477',tint:'#eaf0f5'}];
-const key='wr-lernspiel-prototyp-v1';
+const key='wr-lernspiel-prototyp-v2';
 const examples=[
-{id:'d1',title:'Mission Wirtschaft',category:'VWL',description:'Escape Game rund um Konjunktur, Inflation, BIP und Arbeitslosigkeit. Die Lernenden lösen Aufgaben und erreichen schrittweise das Finale.',url:'',analysis:'Eignet sich als Vertiefung oder Repetition nach einer VWL-Unterrichtseinheit. Die Aufgaben regen an, Fachbegriffe und Zusammenhänge selbstständig anzuwenden.',analysisUrl:'',demo:true,createdAt:1},
-{id:'d2',title:'Marktmodell Challenge',category:'VWL',description:'Angebot, Nachfrage und Marktgleichgewicht anhand unterschiedlicher Situationen und Marktveränderungen üben.',url:'',analysis:'',analysisUrl:'',demo:true,createdAt:2},
-{id:'d3',title:'Innovations-Championsleague',category:'BWL',description:'Welche Innovation hat unsere Welt am stärksten verändert? In einem Turnier vergleichen Lernende Innovationen und begründen ihre Entscheidungen.',url:'https://proflarsschnyder.github.io/innovationschampionsleague/',analysis:'Geeignet als aktivierender Einstieg in das Thema Innovation und Disruption. Die Auswahlentscheidungen bieten Gesprächsanlässe und machen unterschiedliche Bewertungskriterien sichtbar.',analysisUrl:'',demo:true,createdAt:3},
-{id:'d4',title:'Buchungssatz-Trainer',category:'Buchhaltung',description:'Geschäftsfälle verstehen, Soll und Haben bestimmen und Buchungssätze schrittweise trainieren.',url:'',analysis:'',analysisUrl:'',demo:true,createdAt:4},
-{id:'d5',title:'Personenrechtstrainer',category:'Recht',description:'Rechtsfähigkeit, Urteilsfähigkeit und Handlungsfähigkeit anhand kurzer Fälle aus dem Alltag anwenden.',url:'',analysis:'',analysisUrl:'',demo:true,createdAt:5},
-{id:'d6',title:'Wirtschafts-Pubquiz',category:'Sonstiges',description:'Ein Quiz mit Fragen aus unterschiedlichen wirtschaftlichen Themenbereichen, geeignet für Teams und Wiederholungslektionen.',url:'',analysis:'',analysisUrl:'',demo:true,createdAt:6}
+  {
+    "id": "law-bluff",
+    "title": "Law Bluff",
+    "category": "Recht",
+    "description": "Online-Multiplayer-Spiel zu Rechtsfragen. Die Lernenden erfinden glaubwürdige falsche Antworten, stimmen über die richtige Lösung ab und sammeln Punkte.",
+    "url": "https://law-bluff.vercel.app/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 1
+  },
+  {
+    "id": "bip",
+    "title": "BIP-Mission",
+    "category": "VWL",
+    "description": "Vier Level zum Bruttoinlandprodukt: wirtschaftliche Leistungen einordnen, BIP-Kategorien zuordnen, das BIP berechnen und nominales vom realen BIP unterscheiden. Falsche Antworten können wiederholt werden.",
+    "url": "https://proflarsschnyder.github.io/BIPFinal/",
+    "analysis": "Lehrpersonen-Dashboard mit Lernständen, Levelübersicht, Aufgabenanalyse, Wiederholungen und Rohdaten.",
+    "analysisUrl": "https://proflarsschnyder.github.io/BIPAnalyse2/",
+    "demo": false,
+    "createdAt": 2
+  },
+  {
+    "id": "markt-schieber",
+    "title": "Markt-Schieber",
+    "category": "VWL",
+    "description": "Fünf Level zu Angebot und Nachfrage. Die Lernenden analysieren Marktereignisse, verschieben Angebots- und Nachfragekurven interaktiv und bestimmen die Auswirkungen auf Gleichgewichtspreis und -menge.",
+    "url": "https://proflarsschnyder.github.io/Marktschieber1/",
+    "analysis": "Lehrpersonen-Dashboard mit Lernständen, Levelübersicht, Aufgabenanalyse, Wiederholungen und Rohdaten.",
+    "analysisUrl": "https://proflarsschnyder.github.io/marktschieberanalyse/",
+    "demo": false,
+    "createdAt": 3
+  },
+  {
+    "id": "externe-effekte",
+    "title": "Externe Effekte Challenge",
+    "category": "VWL",
+    "description": "Anhand konkreter Alltagssituationen positive und negative externe Effekte erkennen und versteckte gesellschaftliche Folgen identifizieren. Mit zwei Levels, Feedback und Wiederholungsaufgaben.",
+    "url": "https://proflarsschnyder.github.io/externeeffekte2/",
+    "analysis": "Lehrpersonen-Dashboard mit Lernständen, Aufgabenanalyse, Levelübersicht und Wiederholungen.",
+    "analysisUrl": "https://proflarsschnyder.github.io/externeeffekteanalyse/",
+    "demo": false,
+    "createdAt": 4
+  },
+  {
+    "id": "doener-news",
+    "title": "Döner News",
+    "category": "VWL",
+    "description": "Interaktiver Klasseneinstieg in die Verschiebung von Angebots- und Nachfragekurven. Die Lernenden ordnen Nachrichten aus dem Basler Dönermarkt verschiedenen Reaktionen zu und stehen dazu in einer von vier Raumecken.",
+    "url": "https://proflarsschnyder.github.io/EinstiegVerschiebung/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 5
+  },
+  {
+    "id": "personenrecht",
+    "title": "Personenrecht-Trainer",
+    "category": "Recht",
+    "description": "Interaktives Falltraining zum Schweizer Personenrecht. Die Lernenden beurteilen unter anderem Rechts-, Urteils- und Handlungsfähigkeit von Personen im freien Modus, Zufallsmodus oder Online-Wettbewerb.",
+    "url": "https://proflarsschnyder.github.io/Personenrecht/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 6
+  },
+  {
+    "id": "insel",
+    "title": "Insel der Bedürfnisse",
+    "category": "VWL",
+    "description": "Überlebenssimulation zur Maslowschen Bedürfnispyramide. Eine Gruppe wählt Charaktere und Ausrüstung, setzt Prioritäten und trifft Entscheidungen, um zehn Tage zu überleben oder von der Insel zu fliehen.",
+    "url": "https://proflarsschnyder.github.io/InselSpielFinale/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 7
+  },
+  {
+    "id": "preisfrage",
+    "title": "Die Preisfrage",
+    "category": "VWL",
+    "description": "Planspiel zu staatlichen Höchst- und Mindestpreisen. Als Schweizer Präsident treffen die Lernenden neun Preisentscheide, beurteilen wirtschaftliche Folgen und versuchen, die Zustimmung verschiedener Gruppen zu sichern.",
+    "url": "https://proflarsschnyder.github.io/DiePreisfrage-2/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 8
+  },
+  {
+    "id": "imposter",
+    "title": "Wirtschafts-Imposter",
+    "category": "Sonstiges",
+    "description": "Begriffs- und Bluffspiel für Gruppen. Alle ausser den Impostern kennen einen Wirtschafts- oder Rechtsbegriff. Durch Hinweise, Diskussionen und Abstimmungen versuchen die Lernenden, die Imposter aufzudecken.",
+    "url": "https://proflarsschnyder.github.io/WirtschaftundRechtsImposter/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 9
+  },
+  {
+    "id": "mehrheit",
+    "title": "3, 2, 1, Mehrheit!",
+    "category": "Sonstiges",
+    "description": "Entscheidungsduell zu Alltag, Wirtschaft und Recht. Die Lernenden schätzen die Mehrheitsmeinung der Gruppe zu verschiedenen Dilemmas ein und stimmen per Handzeichen ab. Auch ohne Punkte spielbar.",
+    "url": "https://proflarsschnyder.github.io/321Mehrheit/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 10
+  },
+  {
+    "id": "marktcheck",
+    "title": "Marktcheck",
+    "category": "BWL",
+    "description": "Interaktives Unterrichtsexperiment zur Preiswahrnehmung und zu Kaufentscheidungen. Die Lernenden betrachten Produktangebote, geben individuelle Preiseinschätzungen ab und die Lehrperson wertet die Ergebnisse im Anschluss aus.",
+    "url": "https://proflarsschnyder.github.io/experiment2/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 11
+  },
+  {
+    "id": "gueter-chaos",
+    "title": "Güter-Chaos",
+    "category": "VWL",
+    "description": "Die Lernenden sortieren Güter per Drag-and-drop in selbst erstellte Kategorien. Mehrere Sortierrunden, ein Theorieinput und eine Musterlösung unterstützen die Erarbeitung der verschiedenen Güterarten.",
+    "url": "https://proflarsschnyder.github.io/Gueterchaos/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 12
+  },
+  {
+    "id": "wwm",
+    "title": "WWM – Unterrichtsquiz",
+    "category": "Sonstiges",
+    "description": "Quiz-Tool für Lehrpersonen mit eigenen Fragensätzen, Beamer- und Lernendenmodus, Jokern und Live-Auswertung. Die erstellten Quiz können über Spielcodes freigegeben werden.",
+    "url": "https://proflarsschnyder.github.io/WWM/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 13
+  },
+  {
+    "id": "alpenmanager",
+    "title": "AlpenManager",
+    "category": "BWL",
+    "description": "Unternehmensplanspiel zum St. Galler Managementmodell. Die Lernenden leiten ein Skigebiet über fünf Saisons, entscheiden über Investitionen und berücksichtigen die Interessen von sieben Anspruchsgruppen.",
+    "url": "https://proflarsschnyder.github.io/Anspruchsgruppen/",
+    "analysis": "",
+    "analysisUrl": "",
+    "demo": false,
+    "createdAt": 14
+  }
 ];
-const demoSuggestions=[{id:'p1',title:'Geldpolitik-Quiz',url:'https://example.org/',category:'VWL',description:'Beispielvorschlag zum Thema Geldpolitik.',demo:true,createdAt:7}];
-const $=id=>document.getElementById(id);let data;try{const saved=JSON.parse(localStorage.getItem(key));data=saved&&Array.isArray(saved.games)&&Array.isArray(saved.pending)?saved:{games:examples,pending:demoSuggestions}}catch{data={games:examples,pending:demoSuggestions}}
+const $=id=>document.getElementById(id);let data;
+try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved&&Array.isArray(saved.games)&&Array.isArray(saved.pending)){data=saved;}
+  else{
+    const old=JSON.parse(localStorage.getItem('wr-lernspiel-prototyp-v1'));
+    const customGames=Array.isArray(old?.games)?old.games.filter(g=>!g.demo):[];
+    const known=new Set(examples.map(g=>g.url));
+    data={games:[...examples,...customGames.filter(g=>!known.has(g.url))],pending:Array.isArray(old?.pending)?old.pending.filter(p=>!p.demo):[]};
+    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+  }
+}catch{data={games:examples,pending:[]}}
 let admin=false,selected='Alle',timer;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validUrl=s=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
@@ -45,7 +203,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(data));return true}c
 function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3800)}
 function categoryOf(name){return categories.find(c=>c.name===name)||categories[4]}
 function options(value){return categories.map(c=>'<option'+(c.name===value?' selected':'')+'>'+esc(c.name)+'</option>').join('')}
-function gameCard(g){const c=categoryOf(g.category),u=validUrl(g.url);return '<article class="game" style="--c:'+c.color+';--tint:'+c.tint+'"><div class="game-body"><div class="game-top"><span class="tag">'+esc(c.name)+'</span>'+(g.demo?'<span class="demo-tag">Beispiel</span>':'')+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.description||'Noch keine Spielbeschreibung vorhanden.')+'</p>'+(admin?'<div class="admin-tools"><button class="text-btn" data-edit="'+esc(g.id)+'">Bearbeiten</button><button class="text-btn" style="color:#a43838" data-delete="'+esc(g.id)+'">Entfernen</button></div>':'')+'</div><div class="game-foot">'+(u?'<a class="btn primary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Spiel öffnen</a>':'<button class="btn outline" disabled>Kein Spiellink</button>')+((g.analysis||g.analysisUrl)?'<button class="btn outline" data-analysis="'+esc(g.id)+'">Analyse</button>':'')+'</div></article>'}
+function gameCard(g){const c=categoryOf(g.category),u=validUrl(g.url);return '<article class="game" style="--c:'+c.color+';--tint:'+c.tint+'"><div class="game-body"><div class="game-top"><span class="tag">'+esc(c.name)+'</span>'+(g.demo?'<span class="demo-tag">Beispiel</span>':'')+'</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.description||'Noch keine Spielbeschreibung vorhanden.')+'</p>'+(admin?'<div class="admin-tools"><button class="text-btn" data-edit="'+esc(g.id)+'">Bearbeiten</button><button class="text-btn" style="color:#a43838" data-delete="'+esc(g.id)+'">Entfernen</button></div>':'')+'</div><div class="game-foot">'+(u?'<a class="btn primary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Spiel öffnen</a>':'<button class="btn outline" disabled>Kein Spiellink</button>')+((g.analysis||g.analysisUrl)?'<button class="btn outline" data-analysis="'+esc(g.id)+'">'+(g.analysisUrl?'Auswertung':'Analyse')+'</button>':'')+'</div></article>'}
 function render(){const q=$('search').value.toLocaleLowerCase('de-CH').trim();$('total').textContent=data.games.length;$('filters').innerHTML=['Alle',...categories.map(c=>c.name)].map(n=>'<button class="chip '+(selected===n?'active':'')+'" data-filter="'+esc(n)+'" aria-pressed="'+(selected===n)+'">'+esc(n)+' <small>'+data.games.filter(g=>n==='Alle'||g.category===n).length+'</small></button>').join('');let games=data.games.filter(g=>(selected==='Alle'||g.category===selected)&&[g.title,g.description,g.category,g.analysis].some(x=>String(x||'').toLocaleLowerCase('de-CH').includes(q)));const sort=$('sort').value;if(sort==='new')games.sort((a,b)=>b.createdAt-a.createdAt);else games.sort((a,b)=>a.title.localeCompare(b.title,'de-CH'));$('summary').textContent=games.length+' '+(games.length===1?'Lernspiel':'Lernspiele')+(q?' gefunden':'');const section=(name,items)=>'<section class="section"><div class="section-head"><h2><span class="swatch" style="--c:'+categoryOf(name).color+'"></span>'+esc(name)+'</h2><span>'+items.length+' '+(items.length===1?'Spiel':'Spiele')+'</span></div><div class="grid">'+items.map(gameCard).join('')+'</div></section>';$('catalog').innerHTML=games.length?(sort==='category'?categories.map(c=>section(c.name,games.filter(g=>g.category===c.name))).filter((_,i)=>games.some(g=>g.category===categories[i].name)).join(''):'<section class="section"><div class="grid">'+games.map(gameCard).join('')+'</div></section>'):'<div class="section empty"><h3>Keine Lernspiele gefunden</h3><p>Wählen Sie ein anderes Fachgebiet oder passen Sie die Suche an.</p></div>';$('adminPanel').hidden=!admin;$('adminBtn').textContent=admin?'Verwaltung':'Admin-Anmeldung';if(admin){$('pendingCount').textContent=data.pending.length+' '+(data.pending.length===1?'offener Vorschlag':'offene Vorschläge');$('inbox').innerHTML=data.pending.length?data.pending.map(p=>'<div class="suggestion"><div><strong>'+esc(p.title||'Neuer Spielvorschlag')+'</strong><small>'+esc(p.category)+' · '+esc(p.url)+'</small><small>'+esc(p.description||'')+'</small></div><div class="actions"><a class="btn outline" href="'+esc(validUrl(p.url)||'#')+'" target="_blank" rel="noopener noreferrer">Prüfen</a><button class="btn primary" data-approve="'+esc(p.id)+'">Annehmen</button><button class="btn danger" data-reject="'+esc(p.id)+'">Ablehnen</button></div></div>').join(''):'<p class="tiny">Keine offenen Vorschläge.</p>'}}
 function modal(title,sub,body){$('modalTitle').textContent=title;$('modalSub').textContent=sub;$('modalContent').innerHTML=body;if(!$('modal').open)$('modal').showModal()}
 function close(){if($('modal').open)$('modal').close()}
@@ -53,7 +211,7 @@ function formField(label,name,value,type='text',required=false,placeholder=''){r
 function suggest(){modal('Lernspiel vorschlagen','Kennen Sie ein gutes Lernspiel? Senden Sie den Link zur Prüfung.','<form id="suggestForm" class="form-grid">'+formField('Link zum Lernspiel','url','','url',true,'https://…')+formField('Titel (optional)','title','','text',false,'Name des Lernspiels')+'<label>Fachgebiet<select class="field" name="category">'+options('Sonstiges')+'</select></label><label>Spielbeschreibung (optional)<textarea class="field" name="description" maxlength="1500" placeholder="Worum geht es in diesem Spiel?"></textarea></label><p class="error" id="formError" role="alert"></p><div class="form-actions"><button type="button" class="btn outline" data-close>Abbrechen</button><button class="btn primary" type="submit">Vorschlag senden</button></div></form>');$('suggestForm').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const url=validUrl(f.url);if(!url){$('formError').textContent='Bitte einen gültigen HTTPS- oder HTTP-Link eingeben.';return}data.pending.unshift({...f,url,title:f.title.trim()||new URL(url).hostname,id:uid(),createdAt:Date.now()});save();close();render();notify('Vielen Dank! Der Vorschlag wurde lokal gespeichert.')})}
 function login(){modal('Admin-Anmeldung','Nur im Prototyp: Passwort demo. Die echte Anmeldung wird mit Supabase umgesetzt.','<form class="form-grid" id="loginForm"><label>Passwort<input class="field" name="password" type="password" required autocomplete="off"></label><p id="formError" class="error" role="alert"></p><button class="btn primary" type="submit">Anmelden</button></form>');$('loginForm').addEventListener('submit',e=>{e.preventDefault();if(new FormData(e.target).get('password')!=='demo'){$('formError').textContent='Falsches Testpasswort.';return}admin=true;close();render();$('adminPanel').scrollIntoView({behavior:'smooth',block:'nearest'})})}
 function editor(game={},proposal=null){if(!admin)return;modal(proposal?'Vorschlag freigeben':game.id?'Lernspiel bearbeiten':'Lernspiel hinzufügen',proposal?'Ergänzen Sie die Angaben vor der Veröffentlichung.':'Titel, Fachgebiet und Link festlegen.','<form class="form-grid" id="editForm">'+formField('Titel','title',game.title,'text',true)+formField('Spiellink','url',game.url,'url',true,'https://…')+'<label>Fachgebiet<select class="field" name="category">'+options(game.category||selected)+'</select></label><label>Spielbeschreibung<textarea class="field" name="description" maxlength="1500" placeholder="Worum geht es? Wie funktioniert das Spiel?">'+esc(game.description||'')+'</textarea></label><label>Lernspielanalyse (optional)<textarea class="field" name="analysis" maxlength="10000" placeholder="Didaktischer Nutzen, Einsatz im Unterricht, Lernziele …">'+esc(game.analysis||'')+'</textarea></label>'+formField('Link zu einer ausführlichen Analyse (optional)','analysisUrl',game.analysisUrl,'url',false,'https://…')+'<p id="formError" class="error" role="alert"></p><div class="form-actions"><button type="button" class="btn outline" data-close>Abbrechen</button><button class="btn primary" type="submit">'+(proposal?'Annehmen und veröffentlichen':'Speichern')+'</button></div></form>');$('editForm').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const url=validUrl(f.url),analysisUrl=f.analysisUrl.trim()?validUrl(f.analysisUrl):'';if(!url||(f.analysisUrl.trim()&&!analysisUrl)||!f.title.trim()){$('formError').textContent='Bitte einen Titel und gültige Links eingeben.';return}const entry={...f,title:f.title.trim(),url,analysisUrl,id:proposal?uid():game.id||uid(),createdAt:game.createdAt||Date.now(),demo:false};if(proposal)data.pending=data.pending.filter(p=>p.id!==proposal.id);const i=data.games.findIndex(g=>g.id===entry.id);if(i>=0)data.games[i]=entry;else data.games.unshift(entry);save();close();selected='Alle';$('search').value='';render();notify(proposal?'Vorschlag angenommen.':'Lernspiel gespeichert.')})}
-function analysis(g){modal(g.title,'Lernspielanalyse','<div class="analysis-text">'+esc(g.analysis||'Die ausführliche Analyse ist über den folgenden Link verfügbar.')+'</div>'+(validUrl(g.analysisUrl)?'<p><a class="btn primary" href="'+esc(validUrl(g.analysisUrl))+'" target="_blank" rel="noopener noreferrer">Ausführliche Analyse öffnen</a></p>':''))}
+function analysis(g){modal(g.title,g.analysisUrl?'Lehrpersonen-Auswertung':'Lernspielanalyse','<div class="analysis-text">'+esc(g.analysis||'Das Lehrpersonen-Dashboard ist über den folgenden Link verfügbar.')+'</div>'+(validUrl(g.analysisUrl)?'<p><a class="btn primary" href="'+esc(validUrl(g.analysisUrl))+'" target="_blank" rel="noopener noreferrer">Lehrpersonen-Dashboard öffnen</a></p>':''))}
 function ask(title,sub,confirm){modal(title,sub,'<div class="form-actions"><button class="btn outline" data-close>Abbrechen</button><button class="btn danger" id="confirmAction">Bestätigen</button></div>');$('confirmAction').onclick=()=>{confirm();close();render()}}
 $('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('suggestBtn').onclick=suggest;$('adminBtn').onclick=()=>admin?$('adminPanel').scrollIntoView({behavior:'smooth'}):login();$('addBtn').onclick=()=>editor();$('logoutBtn').onclick=()=>{admin=false;render();notify('Abgemeldet.')};$('closeModal').onclick=close;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('close'in d){close();return}if(d.filter){selected=d.filter;render()}if(d.analysis){const g=data.games.find(x=>x.id===d.analysis);if(g)analysis(g)}if(!admin)return;if(d.edit){const g=data.games.find(x=>x.id===d.edit);if(g)editor(g)}if(d.delete){ask('Lernspiel entfernen?','Das Spiel wird aus der lokalen Sammlung gelöscht.',()=>{data.games=data.games.filter(x=>x.id!==d.delete);save();notify('Lernspiel entfernt.')})}if(d.approve){const p=data.pending.find(x=>x.id===d.approve);if(p)editor(p,p)}if(d.reject){ask('Vorschlag ablehnen?','Der Vorschlag wird aus der lokalen Warteliste entfernt.',()=>{data.pending=data.pending.filter(x=>x.id!==d.reject);save();notify('Vorschlag abgelehnt.')})}});
